@@ -1,0 +1,42 @@
+```
+# Dependencies
+vendor/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.phpunit.result.cache
+
+# Cache
+var/cache/
+!var/cache/.gitkeep
+
+# Sessions
+var/sessions/
+!var/sessions/.gitkeep
+
+# Logs
+var/log/
+!var/log/.gitkeep
+
+# Temporary files
+tmp/
+temp/
+
+# Composer
+composer.lock
+```
