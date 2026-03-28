@@ -59,7 +59,6 @@
     "friendsofphp/php-cs-fixer": "^3.8",
     "phpstan/phpstan": "^1.6",
     "phpunit/phpunit": "^9.5",
-    "roave/security-advisories": "dev-latest",
     "sharoff45/library-cs-fixer": "^1.0",
     "sharoff45/library-phpstan-rules": "^1.0",
     "symfony/debug-bundle": "6.3.*",

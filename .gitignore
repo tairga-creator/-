@@ -1,42 +1,17 @@
 ```
+# Compiled and build artifacts
+bin/
 # Dependencies
 vendor/
-
-# Logs
+composer.lock
+# Logs and temp files
 *.log
-
+*.tmp
 # Environment
 .env
 .env.local
-.env.*
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Tests
-.phpunit.result.cache
-
+.env.
 # Cache
-var/cache/
-!var/cache/.gitkeep
-
-# Sessions
-var/sessions/
-!var/sessions/.gitkeep
-
-# Logs
-var/log/
-!var/log/.gitkeep
-
-# Temporary files
-tmp/
-temp/
-
-# Composer
-composer.lock
+.cache/
+*.cache
 ```
