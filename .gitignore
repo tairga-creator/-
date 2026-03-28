@@ -1,0 +1,17 @@
+```
+# Compiled and build artifacts
+bin/
+# Dependencies
+vendor/
+composer.lock
+# Logs and temp files
+*.log
+*.tmp
+# Environment
+.env
+.env.local
+.env.
+# Cache
+.cache/
+*.cache
+```
