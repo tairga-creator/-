@@ -1,0 +1,3 @@
+gesdinet_jwt_refresh_token:
+  refresh_token_class: Orbita\Site\Infrastructure\Database\Entity\RefreshTokenEntity
+  ttl: 86400 # 1 day

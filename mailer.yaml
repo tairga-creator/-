@@ -1,0 +1,7 @@
+framework:
+  mailer:
+    dsn: '%env(MAILER_DSN)%'
+    envelope:
+      sender: '%env(resolve:MAILER_FROM_ADDRESS)%'
+    headers:
+      From: '%env(resolve:MAILER_FROM_FIELD)%'

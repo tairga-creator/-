@@ -1,0 +1,61 @@
+version: '3.8'
+services:
+  php:
+    build:
+      context: .
+      dockerfile: .docker/php-fpm/Dockerfile
+    container_name: backend-php
+    volumes:
+      - '.:/var/www'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    links:
+      - postgresql
+    depends_on:
+      - postgresql
+
+  nginx:
+    build:
+      context: .
+      dockerfile: .docker/nginx/Dockerfile
+    container_name: backend-nginx
+    ports:
+      - 80:80
+    volumes:
+      - .:/var/www
+    links:
+      - php
+    depends_on:
+      - php
+
+  postgresql:
+    container_name: backend-postgresql
+    image: postgres:14.3
+    ports:
+      - 5432:5432
+    restart: on-failure
+    environment:
+      POSTGRES_DB: orbita
+      POSTGRES_PASSWORD: password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - db-data:/var/lib/postgresql/data/pgdata
+
+  redis:
+    container_name: backend-redis
+    image: redis
+    ports:
+      - 6379:6379
+    volumes:
+      - cache-data:/data
+
+  mailer:
+    container_name: backend-mailer
+    image: schickling/mailcatcher
+    ports:
+      - 1025:1025
+      - 1080:1080
+
+volumes:
+  db-data:
+  cache-data:

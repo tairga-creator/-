@@ -1,0 +1,43 @@
+###
+# curl 'http://localhost:3000/spa/v1/user/register/confirm'
+#  -H 'Accept: */*'
+#  -H 'Accept-Language: ru-RU,ru;q=0.9,en-WS;q=0.8,en;q=0.7,en-US;q=0.6'
+#  -H 'Cache-Control: no-cache'
+#  -H 'Connection: keep-alive'
+#  -b 'Goland-c1cfc09d=6e463da9-1bf6-4e01-b8ff-9b93b6902bb5; Webstorm-89ef08a1=ebc41d19-a06c-4205-b94d-800f0b59ff28; Goland-c1cfc09f=4e0a6df4-c799-4a47-9602-c759c57b8b8f'
+#  -H 'DNT: 1'
+#  -H 'Origin: http://localhost:3000'
+#  -H 'Pragma: no-cache'
+#  -H 'Referer: http://localhost:3000/signup'
+#  -H 'Sec-Fetch-Dest: empty'
+#  -H 'Sec-Fetch-Mode: cors'
+#  -H 'Sec-Fetch-Site: same-origin'
+#  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36'
+#  -H 'content-type: application/json'
+#  -H 'sec-ch-ua: "Not)A;Brand";v="8", "Chromium";v="138", "Google Chrome";v="138"'
+#  -H 'sec-ch-ua-mobile: ?0'
+#  -H 'sec-ch-ua-platform: "Linux"'
+#  --data-raw '{"phone":"+79774612422"}'
+POST http://localhost/api/spa/v1/user/register/confirm
+Accept: */*
+Accept-Language: ru-RU,ru;q=0.9,en-WS;q=0.8,en;q=0.7,en-US;q=0.6
+Cache-Control: no-cache
+Connection: keep-alive
+DNT: 1
+Origin: http://localhost:3000
+Pragma: no-cache
+Referer: http://localhost:3000/signup
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-origin
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36
+sec-ch-ua: "Not)A;Brand";v="8", "Chromium";v="138", "Google Chrome";v="138"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+Content-Type: application/json
+
+{
+    "phone": "+79774612422"
+}
+
+###

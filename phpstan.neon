@@ -1,0 +1,12 @@
+includes:
+  - vendor/sharoff45/library-phpstan-rules/general-extension.neon
+  - vendor/sharoff45/library-phpstan-rules/symfony-extension.neon
+  - vendor/sharoff45/library-phpstan-rules/symfony-controller-extension.neon
+  - vendor/sharoff45/library-phpstan-rules/phpunit-extension.neon
+
+
+parameters:
+    symfony:
+        container_xml_path: %rootDir%/../../../var/cache/dev/Orbita_Site_KernelDevDebugContainer.xml
+    ignoreErrors:
+        - "#Missing @throws Symfony\\\\Component\\\\OptionsResolver\\\\Exception\\\\AccessException annotation#"

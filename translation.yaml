@@ -1,0 +1,7 @@
+framework:
+  default_locale: en
+  translator:
+    paths:
+      - '%kernel.project_dir%/translations/domain'
+      - '%kernel.project_dir%/translations/mail'
+      - '%kernel.project_dir%/translations/sms'

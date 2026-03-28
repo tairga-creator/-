@@ -1,0 +1,96 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+
+services:
+  # default configuration for services in *this* file
+  _defaults:
+    autowire: true      # Automatically injects dependencies in your services.
+    autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+  # makes classes in src/ available to be used as services
+  # this creates a service per class whose id is the fully-qualified class name
+  Orbita\Site\:
+    resource: '../src/'
+    exclude:
+      - '../src/Domain/Entity/'
+      - '../src/Kernel.php'
+
+  Symfony\Component\Translation\TranslatorBagInterface: '@translator'
+  Symfony\Component\Routing\Matcher\RequestMatcherInterface: '@router.default'
+
+  Orbita\Site\Http\Controller\:
+    resource: '../src/Http/Controller'
+    tags: [ 'controller.service_arguments' ]
+
+  #event listeners
+  jwt.access.event.listener:
+    class: Orbita\Site\Http\EventListener\Jwt\JwtAccessListener
+    tags:
+      - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_invalid, method: onJwtInvalid }
+      - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_expired, method: onJwtExpired }
+      - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_not_found, method: onJwtNotFound }
+
+  jwt.refresh.event.listener:
+    class: Orbita\Site\Http\EventListener\Jwt\JwtRefreshListener
+    tags:
+      - { name: kernel.event_listener, event: gesdinet.refresh_token_failure, method: onJwtFailure }
+      - { name: kernel.event_listener, event: gesdinet.refresh_token_not_found, method: onJwtNotFound }
+
+  # infrastructure
+  app.redis.client:
+    class: Predis\Client
+    arguments:
+      - '%env(REDIS_DSN)%'
+
+  Orbita\Site\Infrastructure\Cache\KeyValueService:
+    arguments:
+      - '@app.redis.client'
+
+  Orbita\Site\Infrastructure\IQSms\IqSmsService:
+    $endpoint: '%env(IQSMS_ENDPOINT)%'
+    $user: '%env(IQSMS_USER)%'
+    $password: '%env(IQSMS_PASSWORD)%'
+    $sender: '%env(IQSMS_SENDER)%'
+
+  orbita.s3.credentials:
+    class: Aws\Credentials\Credentials
+    arguments:
+      $key: '%env(S3_ACCESS_KEY)%'
+      $secret: '%env(S3_SECRET_KEY)%'
+
+  Aws\S3\S3Client:
+    $args:
+      version: 'latest'
+      region: 'ru-1'
+      use_path_style_endpoint: true
+      credentials: '@orbita.s3.credentials'
+      endpoint: '%env(S3_ENDPOINT)%'
+
+  Orbita\Site\Infrastructure\AwsS3\AwsS3Service:
+    $bucket: '%env(S3_BUCKET)%'
+
+  Orbita\Site\Infrastructure\Spectrum\SpectrumService:
+    $spectrumEndpoint: '%env(SPECTRUM_ENDPOINT)%'
+    $spectrumUser: '%env(SPECTRUM_USER)%'
+    $spectrumPassword: '%env(SPECTRUM_PASSWORD)%'
+    $spectrumHtmlReportEndpoint: '%env(SPECTRUM_HTML_REPORT_ENDPOINT)%'
+    $checkVehicleReportType: '%env(SPECTRUM_REPORT_TYPE_CHECK_VEHICLE)%'
+    $checkLegalReportType: '%env(SPECTRUM_REPORT_TYPE_CHECK_LEGAL)%'
+
+  Orbita\Site\Infrastructure\Sbis\SbisService:
+    $sbisEndpoint: '%env(SBIS_ENDPOINT)%'
+    $sbisUser: '%env(SBIS_USER)%'
+    $sbisPassword: '%env(SBIS_PASSWORD)%'
+
+  # domain
+  Orbita\Site\Domain\Service\SmsService:
+    - '@Orbita\Site\Infrastructure\IQSms\IqSmsService'
+
+  Orbita\Site\Domain\Service\JwtService:
+    arguments:
+      $client: '@http_client'
+      $jwtHost: '%env(JWT_HOST)%'

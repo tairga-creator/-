@@ -1,0 +1,44 @@
+{
+    "application_name": "orbita-platform",
+    "config_type": "env",
+    "config_targets": [
+        ".env"
+    ],
+    "additional_sections": [],
+    "config_path": "/../orbita/config.json",
+    "linked_dirs": [
+        "var/log"
+    ],
+    "stages": {
+        "dev": {
+          "api": [
+            "10.12.0.7"
+          ],
+          "supervisor": [
+            "10.12.0.7"
+          ],
+          "cron": [
+            "10.12.0.7"
+          ]
+        }
+    },
+    "after": [
+      [
+        "orbita:upload",
+        "orbita:config"
+      ],
+      [
+        "deploy:updated",
+        "orbita:migrate"
+      ],
+      [
+        "deploy:symlink:release",
+        "orbita:supervisord"
+      ],
+      [
+        "deploy:symlink:release",
+        "orbita:build_crontab"
+      ]
+    ],
+    "before": []
+}

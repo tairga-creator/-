@@ -1,0 +1,8 @@
+framework:
+  cache:
+    pools:
+      cache.app.redis:
+        adapter: cache.adapter.redis
+        provider: app.redis.client
+  # Unique name of your app: used to compute stable namespaces for cache keys.
+  #prefix_seed: your_vendor_name/app_name

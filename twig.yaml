@@ -1,0 +1,9 @@
+twig:
+  cache: false
+  default_path: '%kernel.project_dir%/templates'
+  globals:
+    app_frontend_host: '%env(APP_FRONTEND_HOST)%'
+
+when@test:
+  twig:
+    strict_variables: true

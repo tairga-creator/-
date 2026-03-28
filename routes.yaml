@@ -1,0 +1,15 @@
+controllers:
+  resource: ../src/Http/Controller/
+  type: annotation
+
+kernel:
+  resource: ../src/Kernel.php
+  type: annotation
+
+api.token.get:
+  path: /api/token/get
+  condition: "request.headers.get('Api-Key') == env('JWT_API_KEY')"
+
+api.token.refresh:
+  path: /api/token/refresh
+  condition: "request.headers.get('Api-Key') == env('JWT_API_KEY')"
